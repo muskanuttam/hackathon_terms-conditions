@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ScopeGuard Terms Brief</title>
+  <link rel="stylesheet" href="../terms-analyzer/termsCard.css" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <main id="app">
+    <div id="card-root">
+      <div class="sg-loading">Reading terms &amp; privacy policy…</div>
+    </div>
+
+    <div class="sg-footer-bar">
+      <button type="button" id="toggle-settings-btn" class="sg-link-btn">Settings</button>
+      <button type="button" id="paste-toggle-btn" class="sg-link-btn">Paste policy text</button>
+    </div>
+
+    <section id="paste-panel" class="sg-panel hidden" aria-label="Analyze pasted policy">
+      <textarea id="manual-policy-text" rows="4" placeholder="Paste Terms & Conditions or Privacy Policy text here..."></textarea>
+      <button type="button" id="analyze-manual-btn" class="sg-btn sg-btn-primary">Analyze pasted text</button>
+    </section>
+
+    <section id="settings-panel" class="sg-panel hidden" aria-label="ScopeGuard settings">
+      <label class="sg-field-label" for="gemini-api-key">Optional Gemini API key (used only for clause analysis)</label>
+      <input id="gemini-api-key" type="password" placeholder="AIza..." autocomplete="off" />
+
+      <label class="sg-checkbox-row">
+        <input id="auto-prompt-toggle" type="checkbox" />
+        <span>Show brief automatically when checking "I agree to Terms"</span>
+      </label>
+
+      <div class="sg-settings-actions">
+        <button type="button" id="save-settings-btn" class="sg-btn sg-btn-primary">Save</button>
+        <span id="settings-status" class="sg-status-msg"></span>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
